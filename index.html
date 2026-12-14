@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<title>Коледна математическа картичка</title>
+<meta name="claude:search" content="Грандиозна интерактивна коледна картичка за учител по математика. Четири задачи: логаритми, производна, интеграл и граница. Решенията чертаят снежинка, влагани сърца, елха от спирални светлини, послание и подпис от точки, с фойерверки и конфети. Тъмносин празничен дизайн.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#081530;--fg:#f4f1ea;--ac:#ff5a6e;--card:#112648;--gold:#ffd36b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:radial-gradient(ellipse at top,#1a3566,var(--bg));color:var(--fg);font-family:Georgia,serif;text-align:center;padding:18px;min-height:100vh}
+.card{max-width:460px;margin:0 auto;background:var(--card);border-radius:18px;padding:20px;position:relative;z-index:2;box-shadow:0 10px 40px #0008}
+h1{margin:0 0 4px;font-size:1.45rem}
+.sub{opacity:.8;font-size:.95rem}
+.eq{font-size:1.25rem;color:var(--gold);margin:14px 0 10px;line-height:1.5}
+.st{font-size:.8rem;letter-spacing:.1em;opacity:.7}
+input{width:84px;font-size:1.2rem;padding:8px;border-radius:8px;border:2px solid var(--gold);text-align:center;background:#081530;color:var(--fg)}
+button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:1rem;cursor:pointer}
+#msg{min-height:1.4em;margin:8px 0}
+#c{width:100%;max-width:420px;height:auto;margin:8px auto 0;background:#081530;border-radius:12px;display:block}
+#fw{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#fn{font-size:.8rem;opacity:.8;line-height:1.6;margin-top:6px}
+a{color:var(--gold)}
+.snow{position:fixed;top:-10px;color:#fff;opacity:.8;animation:f linear infinite;z-index:1;pointer-events:none}
+@keyframes f{to{transform:translateY(105vh)}}
+</style>
+</head>
+<body>
+<canvas id="fw"></canvas>
+<div class="card">
+<h1>🎄 Весела Коледа, господин Маринов!</h1>
+<div class="sub">Четири задачи. Всяко решение рисува част от картичката.</div>
+<div class="st" id="st"></div>
+<div class="eq" id="q"></div>
+<div id="in">x = <input id="a" type="text" inputmode="decimal"> <button id="go">Провери</button></div>
+<div id="msg"></div>
+<canvas id="c" width="420" height="650"></canvas>
+<div id="fn"></div>
+<div id="end" style="display:none;margin-top:14px">🎁 <a href="surprise.html">Още една малка изненада</a></div>
+</div>
+<script>
+for(var i=0;i<35;i++){var s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*16)+'px';s.style.animationDuration=(6+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*10)+'s';document.body.appendChild(s);}
+/* fireworks */
+var fw=document.getElementById('fw'),f=fw.getContext('2d'),P=[];
+function rs(){fw.width=innerWidth;fw.height=innerHeight;}rs();addEventListener('resize',rs);
+function burst(x,y,n){var h=Math.random()*360;for(var i=0;i<(n||70);i++){var a=Math.random()*6.283,v=1+Math.random()*4.5;P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:'hsl('+(h+Math.random()*40)+',100%,65%)',s:2});}}
+function confetti(){for(var i=0;i<120;i++)P.push({x:Math.random()*fw.width,y:-10,vx:Math.random()*2-1,vy:1+Math.random()*3,l:1.6,c:'hsl('+Math.random()*360+',90%,60%)',s:5,cf:1});}
+function show3(k){for(var i=0;i<k;i++)setTimeout(function(){burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.4));},i*350);}
+(function loop(){f.clearRect(0,0,fw.width,fw.height);P=P.filter(function(p){return p.l>0});P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=p.cf?0.01:0.05;p.vx*=p.cf?1:.985;p.l-=.012;f.globalAlpha=Math.min(1,p.l);f.fillStyle=p.c;f.fillRect(p.x,p.y,p.s,p.s);});f.globalAlpha=1;requestAnimationFrame(loop);})();
+/* drawing */
+var cv=document.getElementById('c'),g=cv.getContext('2d'),W=420,H=650;
+g.strokeStyle='#243d6b';g.lineWidth=1;g.beginPath();g.moveTo(0,130);g.lineTo(W,130);g.moveTo(105,20);g.lineTo(105,240);g.moveTo(312,20);g.lineTo(312,240);g.stroke();
+function curve(fs,tmax,after){var t=0,iv=setInterval(function(){for(var j=0;j<5;j++){fs.forEach(function(o){var p=o.f(t);g.fillStyle=o.c;g.beginPath();g.arc(p[0],p[1],2,0,7);g.fill();});t+=0.025;}if(t>tmax){clearInterval(iv);after();}},16);}
+function dots(lines,col,size,step,after){var o=document.createElement('canvas');o.width=W;o.height=H;var q=o.getContext('2d');q.fillStyle='#000';q.textAlign='center';
+ lines.forEach(function(l){q.font=l[2]+'px Georgia';q.fillText(l[0],W/2,l[1]);});
+ var d=q.getImageData(0,0,W,H).data,pts=[];
+ for(var y=0;y<H;y+=step)for(var x=0;x<W;x+=step)if(d[(y*W+x)*4+3]>128)pts.push([x,y]);
+ pts.sort(function(){return Math.random()-.5});var i=0,iv=setInterval(function(){for(var j=0;j<30&&i<pts.length;j++,i++){g.fillStyle=col;g.fillRect(pts[i][0],pts[i][1],size,size);}if(i>=pts.length){clearInterval(iv);after();}},16);}
+function tree(after){var L=[],s=0,cols=['#ff5a6e','#ffd36b','#7fe3ff','#9dff8a','#fff'];
+ g.fillStyle='#6b4a2b';g.fillRect(203,478,14,22);
+ var iv=setInterval(function(){for(var j=0;j<4;j++){var r=8+s*88,a=s*30*Math.PI;var x=210+r*Math.cos(a),y=262+s*215+r*Math.sin(a)*.22;
+  g.fillStyle='#1f7a4a';g.beginPath();g.arc(x,y,6,0,7);g.fill();var p={x:x,y:y};L.push(p);s+=.0016;}
+  if(s>1){clearInterval(iv);g.fillStyle='#ffd36b';g.font='34px serif';g.textAlign='center';g.fillText('★',210,268);
+   setInterval(function(){L.forEach(function(p,i){if(i%6==0){g.fillStyle=cols[Math.floor(Math.random()*5)];g.beginPath();g.arc(p.x,p.y,3,0,7);g.fill();}});},350);after();}},16);}
+var fn=document.getElementById('fn');
+function note(t){fn.innerHTML+=t+'<br>';}
+var S=[
+ {q:'log₂ x + log₂ (x − 2) = 3<br>Намерете x.',a:4,r:function(n){curve([{c:'#9fd8ff',f:function(t){var r=85*Math.cos(6*t);return[105+r*Math.cos(t),130+r*Math.sin(t)]}},{c:'#ffffff',f:function(t){var r=48*Math.cos(6*t+.52);return[105+r*Math.cos(t),130+r*Math.sin(t)]}}],3.2,n);note('❄ r = 85·cos 6θ  и  r = 48·cos(6θ + π/6)');}},
+ {q:'f(x) = x³ − 6x² + 9x + 1<br>В коя точка x локалният максимум на f?',a:1,r:function(n){var h=function(s,c){return{c:c,f:function(t){return[312+16*Math.pow(Math.sin(t),3)*s,135-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*s]}}};curve([h(5.3,'#ff5a6e'),h(4.1,'#ff8fa3'),h(2.9,'#ffd1da')],6.4,n);note('♥ x = 16sin³t, y = 13cos t − 5cos 2t − 2cos 3t − cos 4t');}},
+ {q:'Пресметнете ∫ от 0 до π/2 на 6·sin²x·cos x dx',a:2,r:function(n){tree(function(){dots([['Весела Коледа,',545,46],['г-н Маринов!',600,46]],'#ffd36b',2.4,2,n);});note('🎄 Елхата е спирала x = r·cos 30πs, y = r·sin 30πs');note('✨ Посланието е множество от точки върху графиката');}},
+ {q:'lim при x→0 на (1 − cos 4x) / x²',a:8,r:function(n){dots([['От Даниел',638,20]],'#f4f1ea',1.4,1,n);note('✍ Подписът е последното решено множество');}}
+];
+var k=0,busy=false,msg=document.getElementById('msg');
+function show(){document.getElementById('st').textContent='ЗАДАЧА '+(k+1)+' ОТ '+S.length;document.getElementById('q').innerHTML=S[k].q;document.getElementById('a').value='';}
+document.getElementById('go').onclick=function(){
+ if(busy)return;var v=parseFloat(document.getElementById('a').value.replace(',','.'));
+ if(v!==S[k].a){msg.textContent='Не съвсем. Опитайте пак 🙂';return;}
+ busy=true;msg.textContent='Правилно! Гледайте графиката… ✨';show3(3);
+ S[k].r(function(){k++;busy=false;if(k<S.length){msg.textContent='';show();}else{msg.textContent='Всички задачи са решени. Весели празници! 🎉';show3(14);confetti();setTimeout(confetti,2500);['in','q','st'].forEach(function(i){document.getElementById(i).style.display='none';});document.getElementById('end').style.display='block';}});
+};
+show();
+</script>
+</body>
+</html>

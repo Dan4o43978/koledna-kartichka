@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<title>Втора коледна изненада</title>
+<meta name="claude:search" content="Втора коледна изненада за учител по математика. Растяща фрактална елха с мигащи светлини, анимирана формула на добрия учител, интерактивни Дванайсет дни на Коледа с 364 подаръка и златна грамота за господин Денислав Маринов. Тъмносин празничен дизайн със сняг.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#081530;--fg:#f4f1ea;--ac:#ff5a6e;--card:#112648;--gold:#ffd36b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:radial-gradient(ellipse at top,#1a3566,var(--bg) 70%);color:var(--fg);font-family:Georgia,serif;text-align:center}
+section{max-width:460px;margin:0 auto;padding:36px 20px;position:relative;z-index:2}
+h1{font-size:1.9rem;margin:0 0 6px;color:var(--gold)}
+h2{font-size:1.3rem;color:var(--gold);margin:0 0 12px}
+canvas{width:100%;max-width:420px;height:auto}
+.eq{font-size:1.1rem;line-height:2;opacity:0;transform:translateY(14px);transition:all .8s}
+.eq.on{opacity:1;transform:none}
+.big{font-size:1.4rem;color:var(--ac)}
+input[type=range]{width:80%}
+button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 16px;font-size:1rem;cursor:pointer;margin:6px}
+#rows{display:flex;flex-direction:column;gap:3px;align-items:flex-start;margin:10px auto;max-width:360px;min-height:100px}
+.r{display:flex;flex-wrap:wrap;gap:2px;align-items:center;font-size:.7rem}
+.r i{display:inline-block;width:6px;height:6px;border-radius:1px}
+.cert{border:3px double var(--gold);border-radius:14px;padding:24px 16px;background:#0e2142;box-shadow:0 0 30px #ffd36b44;opacity:0;transform:scale(.9);transition:all 1s}
+.cert.on{opacity:1;transform:none}
+.sig{font-style:italic;font-size:1.4rem;color:var(--gold);margin-top:14px}
+.snow{position:fixed;top:-10px;color:#fff;opacity:.8;animation:f linear infinite;z-index:1;pointer-events:none}
+@keyframes f{to{transform:translateY(105vh)}}
+</style>
+</head>
+<body>
+<section>
+<h1>🎁 Втора изненада</h1>
+<div>Дървото расте само от една проста формула.</div>
+<canvas id="t" width="420" height="380"></canvas>
+</section>
+<section>
+<h2>Формулата на добрия учител</h2>
+<div class="eq">Учител = (Знание + Търпение + Хумор)<sup>Опит</sup></div>
+<div class="eq">lim<sub>т→края на часа</sub> Интерес = ∞</div>
+<div class="eq">∫<sub>първия учебен ден</sub><sup>днес</sup> Грижа dt = <span class="big">Благодарност</span></div>
+<div class="eq big">Q.E.D. ♥</div>
+</section>
+<section>
+<h2>Дванайсетте дни на Коледа</h2>
+<div>Ден <b id="n">1</b>: общо <b id="tot">1</b> подаръка<br><span style="opacity:.8">T(n) = n(n+1)(n+2)/6</span></div>
+<input type="range" id="sl" min="1" max="12" value="1"> <br><button id="pl">▶ Пусни</button>
+<div id="rows"></div>
+<div id="pun" style="min-height:1.4em;color:var(--gold)"></div>
+</section>
+<section>
+<div class="cert" id="cert">
+<div style="letter-spacing:.3em;font-size:.8rem">ГРАМОТА</div>
+<h2 style="margin-top:10px">Господин Денислав Маринов</h2>
+<p style="line-height:1.6">е удостоен със звание<br><b>Най-добър учител по математика</b><br>и доказано е, че правилното решение на всяка задача е да бъдеш добър човек.</p>
+<div class="big">Q.E.D.</div>
+<div class="sig">С благодарност, Даниел</div>
+</div>
+<p style="opacity:.7;margin-top:26px">Весела Коледа! 🎄</p>
+</section>
+<script>
+for(var i=0;i<35;i++){var s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*16)+'px';s.style.animationDuration=(6+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*10)+'s';document.body.appendChild(s);}
+var cv=document.getElementById('t'),g=cv.getContext('2d'),maxD=1,t0=0,cols=['#ff5a6e','#ffd36b','#7fe3ff','#fff','#9dff8a'];
+function br(x,y,len,a,d,sp,tm){
+ var x2=x+len*Math.sin(a),y2=y-len*Math.cos(a);
+ g.strokeStyle=d>maxD-3?'#2f9e5a':'#7a5230';g.lineWidth=Math.max(1,(d-maxD+10)*.7);
+ g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke();
+ if(d<=1){var c=cols[Math.floor((x2*7+y2*3+tm/400)%5+5)%5];g.fillStyle=c;g.beginPath();g.arc(x2,y2,2.6,0,7);g.fill();return;}
+ br(x2,y2,len*.75,a-sp,d-1,sp,tm);br(x2,y2,len*.75,a+sp,d-1,sp,tm);
+}
+setInterval(function(){if(maxD<10)maxD++;},700);
+(function loop(tm){g.clearRect(0,0,420,380);var sp=.38+.05*Math.sin(tm/1200);br(210,375,78,0,maxD,sp,tm);requestAnimationFrame(loop);})(0);
+var eqs=document.querySelectorAll('.eq'),ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,i=[].indexOf.call(eqs,el);setTimeout(function(){el.classList.add('on')},(i<0?0:i)*900);ob.unobserve(el);}});},{threshold:.4});
+[].forEach.call(eqs,function(e){ob.observe(e)});ob.observe(document.getElementById('cert'));
+var ob2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.3});ob2.observe(document.getElementById('cert'));
+var sl=document.getElementById('sl'),rows=document.getElementById('rows'),pun=['Само един, но е от сърце.','Вече е цял отбор.','Започва да става интересно.','Алгоритмично растене.','Квадратично нарастване!','Тук вече се губи броенето.','Седем лебеда плуват с…','Задачите стават трудни.','Девет дами танцуват, никой не смята.','Остава само мъничко.','Почти сме на финала.','364! По един за всеки ден от годината, без един. ✨'];
+var hs=['#ff5a6e','#ffd36b','#7fe3ff','#9dff8a','#ff9ee7','#ffa65c'];
+function draw(n){n=+n;rows.innerHTML='';var tot=n*(n+1)*(n+2)/6;
+ for(var d=1;d<=n;d++){var r=document.createElement('div');r.className='r';var c=d*(d+1)/2;for(var j=0;j<c;j++){var b=document.createElement('i');b.style.background=hs[d%6];r.appendChild(b);}rows.appendChild(r);}
+ document.getElementById('n').textContent=n;document.getElementById('tot').textContent=tot;document.getElementById('pun').textContent=pun[n-1];}
+sl.oninput=function(){draw(sl.value)};draw(1);
+var pl=document.getElementById('pl'),run=null;
+pl.onclick=function(){if(run){clearInterval(run);run=null;pl.textContent='▶ Пусни';return;}sl.value=1;draw(1);pl.textContent='⏸ Спри';run=setInterval(function(){if(+sl.value>=12){clearInterval(run);run=null;pl.textContent='▶ Пусни';return;}sl.value=+sl.value+1;draw(sl.value);},900);};
+</script>
+</body>
+</html>
